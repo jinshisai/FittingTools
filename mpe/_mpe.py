@@ -89,7 +89,7 @@ class BayesEstimator():
     # Run mcmc
     def run_mcmc(self, pini, pranges, outname=None,
         nwalkers=None, nrun=5000, nburn=500, labels=[], show_progress=True,
-        f_rand_init=0.1, credible_interval=0.68, show_results=True,
+        f_rand_init=0.1, credible_interval=0.683, show_results=True,
         optimize_ini=True, moves=emcee.moves.StretchMove(), symmetric_error=False,
         npool=1, errtype='gauss', savefig = True, savesampler = True, restart = False):
         '''
@@ -97,8 +97,10 @@ class BayesEstimator():
 
         Parameters
         ----------
-        pini (list or array): Parameters to determine initial positions for mcmc run
-        pranges (list or array): Parameter ranges to search for.
+        pini : list or ndarray
+            Parameters to determine initial positions for mcmc run
+        pranges : list or ndarray
+            Parameter ranges to search for.
             Must be given as pranges = np.array([min_values,...,],[max_values,...,]])
         '''
         ### setting of parameters for mcmc
@@ -428,11 +430,11 @@ class PosteriorSamples():
         if symmetric_error:
             p_fit = np.empty((2, self.ndim))
             for i in range(self.ndim):
-                hist, bin_e = np.histogram(samples[:, i], 
+                hist, bin_e = np.histogram(samples[:, i],
                     bins=int(np.sqrt(len(samples[:, i]))))
                 bin_c = 0.5*(bin_e[:-1] + bin_e[1:])
                 if errtype == 'gauss':
-                    p_mcmc, _ = op.curve_fit(gauss1d, bin_c, hist, 
+                    p_mcmc, _ = op.curve_fit(gauss1d, bin_c, hist,
                         p0=[np.nanmax(hist), np.mean(samples[:, i]), np.std(samples[:, i])])
                     mn = p_mcmc[1]
                     err = p_mcmc[2]
